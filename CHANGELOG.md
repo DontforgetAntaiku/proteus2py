@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 - Fixed: the wheel built from the sdist (`python -m build`, as the release workflow does) did not contain the hook, so `build_native` could not work from
   the published 0.1.0 package.
 - Fixed: `examples/python_api.py` (typed results), the `uvx` command in the docs (`uvx --from proteus2py proteus2py-mcp`), outdated limits in `docs/MCP.md`.

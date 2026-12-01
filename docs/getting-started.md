@@ -5,7 +5,7 @@
 pip install proteus2py            # MCP server without installing: uvx --from proteus2py proteus2py-mcp
 pip install 'proteus2py[plot,fast]'   # optional: matplotlib plots, numpy harmonics
 ```
-`build_native` needs the hook DLL, which the 0.1.0 package on PyPI does not contain: until the next release build from source
+`build_native` needs the hook DLL, which ships in the package from version 0.2.0. With 0.1.0, or for development, build from source
 (`git clone`, then `make -C native package && pip install .`, with `gcc-mingw-w64-i686`). See [Proteus-authored results](native.md).
 
 Linux needs `bubblewrap`, `wine` and (for the GUI tools) `xorg-server-xvfb`, `xdotool`, `imagemagick`. Check with `proteus2py doctor`.

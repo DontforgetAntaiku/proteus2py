@@ -105,7 +105,7 @@ source ~/proteus2py-env/bin/activate
 pip install proteus2py                       # extras: "proteus2py[plot,fast]" for plots and faster harmonics
 ```
 
-`build_native` also needs a small hook DLL. **The 0.1.0 package on PyPI does not contain it**, so build from source until the next release
+`build_native` also needs a small hook DLL, which ships in the package **from version 0.2.0**. With 0.1.0, or for development, build it from source
 (needs `make` and the `i686-w64-mingw32-gcc` compiler; Debian/Ubuntu: `gcc-mingw-w64-i686`):
 
 ```bash
@@ -163,7 +163,7 @@ claude mcp add proteus -- uvx --from proteus2py proteus2py-mcp
 { "mcpServers": { "proteus": { "command": "uvx", "args": ["--from", "proteus2py", "proteus2py-mcp"] } } }
 ```
 
-For `build_native`, point the client at the `proteus2py-mcp` program of your source install instead of `uvx`.
+`build_native` needs version 0.2.0 or a source install (see Step 1).
 
 > "Build an RC low-pass with a 1 kHz corner in Proteus, run a transient graph and give me Proteus's data file and screenshots."
 

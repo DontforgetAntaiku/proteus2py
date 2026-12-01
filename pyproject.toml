@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "proteus2py"
-version = "0.1.0"
+version = "0.2.0"
 description = "Script Proteus 8 from Python and AI assistants: headless ProSPICE simulation (SPICE decks, OP/AC/transient/DC/noise), Proteus's own graphs and screenshots, MCP server. Linux (sandboxed Wine)."
 readme = "README.md"
 requires-python = ">=3.10"
