@@ -2,9 +2,12 @@
 
 ## 1. Install
 ```bash
-pip install proteus2py            # or: uvx proteus2py-mcp   (no install)
+pip install proteus2py            # MCP server without installing: uvx --from proteus2py proteus2py-mcp
 pip install 'proteus2py[plot,fast]'   # optional: matplotlib plots, numpy harmonics
 ```
+`build_native` needs the hook DLL, which the 0.1.0 package on PyPI does not contain: until the next release build from source
+(`git clone`, then `make -C native package && pip install .`, with `gcc-mingw-w64-i686`). See [Proteus-authored results](native.md).
+
 Linux needs `bubblewrap`, `wine` and (for the GUI tools) `xorg-server-xvfb`, `xdotool`, `imagemagick`. Check with `proteus2py doctor`.
 
 ## 2. Put Proteus into a Wine prefix
@@ -28,9 +31,9 @@ The data lives in `~/.local/share/proteus2py` (override with `PROTEUS2PY_HOME`).
 
 ## 3. Use it from an AI assistant
 ```json
-{ "mcpServers": { "proteus": { "command": "uvx", "args": ["proteus2py-mcp"] } } }
+{ "mcpServers": { "proteus": { "command": "uvx", "args": ["--from", "proteus2py", "proteus2py-mcp"] } } }
 ```
-Claude Code: `claude mcp add proteus -- uvx proteus2py-mcp`.
+Claude Code: `claude mcp add proteus -- uvx --from proteus2py proteus2py-mcp`.
 
 ## 4. Use it from Python
 ```python

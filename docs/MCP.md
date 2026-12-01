@@ -6,7 +6,7 @@
 ## 1. Numbers: headless ProSPICE (fast, ~2 s per run, no GUI)
 
 Proteus's own simulation engine (`PROSPICE.EXE`, the engine behind ISIS graph simulation) is driven directly with generated
-`ISIS SCHEMATIC DESCRIPTION FORMAT` netlists (`src/proteus/sdf.py`); its binary result files are decoded (`pdf.py`).
+`ISIS SCHEMATIC DESCRIPTION FORMAT` netlists (`src/proteus2py/sdf.py`); its binary result files are decoded (`pdf.py`).
 
 | tool | what |
 |---|---|
@@ -49,8 +49,8 @@ behavioural sources (`B ... V={expr}`), library subcircuits with their own F/H e
 (BC547, 2N2222, 1N4007 ... resolve through the device library to their LX_* generic models).
 
 ### Not supported yet
-`W` (current switch), `i()` inside `B`, `.INCLUDE/.LIB` of host files (clear error), `.MEAS/.FOUR/.NOISE/.TF` cards (use `measure`,
-`analysis: noise`), distortion analysis (use `measure harmonics` on a transient), digital / mixed-mode parts, VSM microcontroller models.
+`.INCLUDE/.LIB` of host files (clear error), `.MEAS/.FOUR/.NOISE/.TF` cards (use `measure`, or the `noise` / `distortion` analyses),
+VSM microcontroller models.
 
 ## 2. Pictures: the real Proteus GUI (one-shot, slow: 15-40 s per call)
 

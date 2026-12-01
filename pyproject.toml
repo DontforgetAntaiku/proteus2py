@@ -47,6 +47,7 @@ packages = ["src/proteus2py"]
 artifacts = ["src/proteus2py/_native/*"]
 
 [tool.hatch.build.targets.sdist]
+artifacts = ["src/proteus2py/_native/*"]          # `python -m build` makes the wheel from the sdist, so the hook must be in both
 include = ["src/proteus2py", "native/hook.c", "native/launch.c", "native/Makefile", "tests", "docs", "examples", "README.md", "LICENSE", "CHANGELOG.md", "pyproject.toml"]
 
 [tool.pytest.ini_options]

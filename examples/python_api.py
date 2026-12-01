@@ -11,5 +11,6 @@ print(sim.derive("rc", "db(v(out))", 6)["rows"])
 
 # parameter sweep and Monte Carlo on the same circuit
 metric = {"what": "bandwidth", "probe": "v(out)", "field": "f_high_3db"}
-print(sim.sweep(spec, "R1", ["500", "1k", "2k"], metric)["rows"])
-print({k: v for k, v in sim.monte_carlo(spec, {"R1": "5%", "C1": "10%"}, metric, runs=10).items() if k != "runs"})
+for row in sim.sweep(spec, "R1", ["500", "1k", "2k"], metric).rows:
+    print(row.value, row.result)
+print(sim.monte_carlo(spec, {"R1": "5%", "C1": "10%"}, metric, runs=10).model_dump(exclude={"runs"}))

@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Fixed: the wheel built from the sdist (`python -m build`, as the release workflow does) did not contain the hook, so `build_native` could not work from
+  the published 0.1.0 package.
+- Fixed: `examples/python_api.py` (typed results), the `uvx` command in the docs (`uvx --from proteus2py proteus2py-mcp`), outdated limits in `docs/MCP.md`.
+- README rewritten.
 - **Proteus-authored schematics** (`build_native`, `proteus2py.native`): an injected hook (`native/`, i686 mingw DLL, file transport) lets Proteus itself
   place any library device (real Pick Devices), draw wires with its wire tool, place generators/probes/terminals, edit values and sine generators,
   draw graphs with traces and simulate them. Every step is verified through Proteus' own object model and the saved `.pdsprj`.

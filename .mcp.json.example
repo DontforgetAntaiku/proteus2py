@@ -1,5 +1,5 @@
 {
   "mcpServers": {
-    "proteus": { "command": "uvx", "args": ["proteus2py-mcp"] }
+    "proteus": { "command": "uvx", "args": ["--from", "proteus2py", "proteus2py-mcp"] }
   }
 }
